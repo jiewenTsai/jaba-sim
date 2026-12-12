@@ -1,0 +1,13 @@
+# Temporary & raw run outputs
+tmp/
+logs/
+results/
+*.rds
+*.log
+*.time
+
+# OS & R artifacts
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
