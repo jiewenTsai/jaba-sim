@@ -99,8 +99,8 @@ parse_rss_mb <- function(time_log) {
 }
 
 run_cell <- function(sc, data_rds, backend, thread_mode) {
-  # CCREM 為雙層 laplace+laplace，架構上不適用專打 quad+laplace 的 louis / anvl
-  if (sc$model == "ccrem" && backend %in% c("rtmb_louis", "rtmb_anvl")) {
+  # CCREM 為雙層 laplace+laplace，架構上不適用專打 quad+laplace 的 rtmb_louis（rtmb_anvl 已支援二部圖 Schur 補數）
+  if (sc$model == "ccrem" && backend == "rtmb_louis") {
     cat(sprintf("Skipping %-17s | %-10s | %s : 不適用（僅限 quad+laplace）\n", sc$tag, backend, thread_mode))
     return(list(
       tag = sc$tag, group = sc$group, size = sc$size, model = sc$model,
@@ -202,7 +202,7 @@ fmt_report <- function(tab, thread_mode, hw, pvers) {
     "### 後端說明",
     "- `rtmb_tmb`：`jaba::jaba_ml(..., control = list(laplace_engine = \"tmb\"))`（標準 TMB 展開磁帶）",
     "- `rtmb_louis`：`jaba::jaba_ml(..., control = list(laplace_engine = \"louis\"))`（結構化 Louis，專打 `quad + laplace`）",
-    "- `rtmb_anvl`：`jaba::jaba_ml(..., control = list(backend = \"anvl\"))`（Louis 核心換成 XLA JIT，專打 `quad + laplace`）",
+    "- `rtmb_anvl`：`jaba::jaba_ml(..., control = list(backend = \"anvl\"))`（XLA JIT：支援 `quad + laplace` Louis 與 `laplace + laplace` 二部圖 Schur 補數）",
     "- `jaba_torch`：`jaba.torch::jaba_fit(..., method = \"ml\")`（純 `torch` + `lumos` 後端）",
     ""
   )
