@@ -1,0 +1,14 @@
+jaba.torch: the fast Laplace path does not apply (block-diagonal path: jaba.torch elgm: the linear predictor is not of the template form (max diff 0.17); Schur path: jaba.torch schur: no bipartite coupling between latent blocks); using the generic Laplace, which is slower
+jaba.torch ML: 5.0s backend torch_laplace_generic conv 0
+== inlabru start: default 
+inlabru: 14.3s, iterations NULL
+true    0.600 0.756 0.911 1.067 1.222 1.378 1.533 1.689 1.844 2.000
+torch   0.637 0.699 1.120 1.251 1.011 1.871 1.535 1.578 1.746 2.495
+inlabru 1.017 1.018 1.017 1.015 1.019 1.012 1.012 1.012 1.011 2.001
+mean |a_inlabru - a_torch| = 0.4224, mean |a_torch - a_true| = 0.1897, mean |a_inlabru - a_true| = 0.3440
+== inlabru start: sum_score 
+inlabru: 14.1s, iterations NULL
+true    0.600 0.756  0.911  1.067  1.222  1.378  1.533  1.689  1.844  2.000
+torch   0.637 0.699  1.120  1.251  1.011  1.871  1.535  1.578  1.746  2.495
+inlabru 6.106 7.317 12.345 14.964 11.143 27.157 21.096 21.410 24.082 31.015
+mean |a_inlabru - a_torch| = 16.2692, mean |a_torch - a_true| = 0.1897, mean |a_inlabru - a_true| = 16.3635
